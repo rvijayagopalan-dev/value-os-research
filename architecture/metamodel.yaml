@@ -1,0 +1,76 @@
+metamodel:
+  name: Value Architecture
+  version: "0.1.0"
+  status: proposed
+  entities:
+    - StrategicObjective
+    - Stakeholder
+    - Problem
+    - Opportunity
+    - ResearchInitiative
+    - Idea
+    - Technology
+    - ValueHypothesis
+    - Investment
+    - Initiative
+    - Capability
+    - ArchitectureDecision
+    - Deliverable
+    - Product
+    - Process
+    - AdoptionRecord
+    - Outcome
+    - Benefit
+    - ValueMetric
+    - Risk
+    - Evidence
+    - LearningRecord
+  relationships:
+    - [StrategicObjective, motivates, Opportunity]
+    - [Stakeholder, experiences, Problem]
+    - [Opportunity, expressed_as, ValueHypothesis]
+    - [ValueHypothesis, justifies, Investment]
+    - [Investment, funds, Initiative]
+    - [Initiative, realizes, Capability]
+    - [Initiative, may_include, ResearchInitiative]
+    - [Initiative, may_include, Idea]
+    - [Initiative, may_use, Technology]
+    - [Capability, shaped_by, ArchitectureDecision]
+    - [ArchitectureDecision, governs, Deliverable]
+    - [Deliverable, enables, AdoptionRecord]
+    - [AdoptionRecord, contributes_to, Outcome]
+    - [Outcome, may_realize, Benefit]
+    - [Benefit, measured_by, ValueMetric]
+    - [ValueMetric, supported_by, Evidence]
+    - [LearningRecord, informs, Opportunity]
+  pathways:
+    primary: [R2V, I2V, T2V]
+    complementary:
+      - Strategy-to-Value
+      - Problem-to-Value
+      - Opportunity-to-Value
+      - Data-to-Value
+      - Knowledge-to-Value
+      - Talent-to-Value
+      - Capital-to-Value
+      - Process-to-Value
+      - Adoption-to-Value
+      - Ecosystem-to-Value
+  lifecycle:
+    - Discover
+    - Define
+    - Validate
+    - Design
+    - Experiment
+    - Engineer
+    - Deploy
+    - Adopt
+    - Realize
+    - Evolve
+  value_dimensions:
+    - economic
+    - scientific
+    - customer
+    - human
+    - strategic_ecosystem
+    - societal_environmental
